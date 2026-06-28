@@ -1,0 +1,80 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", serif;
+  --font-mono: "JetBrains Mono", monospace;
+  
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-accent: #38bdf8;
+  --color-border: var(--border);
+}
+
+:root {
+  --bg: #f1f5f9;
+  --fg: #1a1a1a;
+  --muted: #64748b;
+  --border: rgba(0, 0, 0, 0.05);
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --card-bg: #ffffff;
+  --shadow: 0 8px 30px rgb(0,0,0,0.04);
+}
+
+.dark {
+  --bg: #111;
+  --fg: #f8fafc;
+  --muted: #94a3b8;
+  --border: rgba(255, 255, 255, 0.05);
+  --glass-bg: rgba(17, 17, 17, 0.7);
+  --card-bg: rgba(255, 255, 255, 0.05);
+  --shadow: 0 8px 30px rgb(0,0,0,0.2);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-bg text-fg font-sans antialiased selection:bg-accent/20 selection:text-fg transition-colors duration-300;
+  }
+}
+
+.glass {
+  background-color: var(--glass-bg);
+  @apply backdrop-blur-md border border-border shadow-sm;
+}
+
+.skill-tag {
+  @apply px-4 py-1.5 rounded-full border border-border text-sm font-medium text-muted transition-all duration-300 flex items-center gap-2;
+  background-color: var(--card-bg);
+}
+
+.skill-tag:hover {
+  border-color: var(--brand-color, var(--accent));
+  color: var(--brand-color, var(--accent));
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 40s linear infinite;
+  width: max-content;
+}
+
+.marquee-container:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+.card-shadow {
+  box-shadow: var(--shadow);
+}
+
+.text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-b from-white to-white/40;
+}
